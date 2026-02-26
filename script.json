@@ -1,0 +1,35 @@
+{
+    "version": 1,
+    "author": "Anonymous maker",
+    "editor": "wokwi",
+    "parts": [
+      { "type": "wokwi-breadboard-half", "id": "bb1", "top": 121.8, "left": -294.8, "attrs": {} },
+      { "type": "board-esp32-s2-devkitm-1", "id": "esp", "top": -13.91, "left": 81.37, "attrs": {} },
+      {
+        "type": "wokwi-led",
+        "id": "led1",
+        "top": 191.2,
+        "left": -75.4,
+        "rotate": 270,
+        "attrs": { "color": "red" }
+      },
+      {
+        "type": "wokwi-resistor",
+        "id": "r1",
+        "top": 167.15,
+        "left": -48,
+        "attrs": { "value": "1000" }
+      }
+    ],
+    "connections": [
+      [ "esp:TX", "$serialMonitor:RX", "", [] ],
+      [ "esp:RX", "$serialMonitor:TX", "", [] ],
+      [ "esp:2", "bb1:30t.b", "green", [ "h0" ] ],
+      [ "r1:1", "bb1:24t.a", "", [ "$bb" ] ],
+      [ "r1:2", "bb1:30t.a", "", [ "$bb" ] ],
+      [ "led1:A", "bb1:25t.e", "", [ "$bb" ] ],
+      [ "led1:C", "bb1:25b.f", "green", [ "h0" ] ],
+      [ "esp:GND.2", "bb1:25b.j", "black", [ "h0" ] ]
+    ],
+    "dependencies": {}
+  }
